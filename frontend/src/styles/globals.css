@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 5.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 5.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4% 16%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 4% 16%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 240 4% 16%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 4% 16%;
+    --input: 240 4% 16%;
+    --ring: 217 91% 60%;
+    --radius: 0.75rem;
+    --chart-1: 217 91% 60%;
+    --chart-2: 142 76% 36%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 12 90% 52%;
+    --chart-5: 0 84% 55%;
+    --sidebar-background: 240 10% 3.9%;
+    --sidebar-foreground: 240 5% 65%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4% 16%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 240 4% 16%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/50 backdrop-blur-xl border border-white/5;
+  }
+  .glass-hover {
+    @apply hover:bg-card/70 hover:border-white/10 transition-all duration-300;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent;
+  }
+  .glow {
+    box-shadow:
+      0 0 20px hsl(var(--primary) / 0.15),
+      0 0 40px hsl(var(--primary) / 0.1);
+  }
+  .glow-destructive {
+    box-shadow:
+      0 0 20px hsl(var(--destructive) / 0.15),
+      0 0 40px hsl(var(--destructive) / 0.1);
+  }
+  .risk-safe {
+    @apply text-threat-safe;
+  }
+  .risk-low {
+    @apply text-threat-low;
+  }
+  .risk-medium {
+    @apply text-threat-medium;
+  }
+  .risk-high {
+    @apply text-threat-high;
+  }
+  .risk-critical {
+    @apply text-threat-critical;
+  }
+  .risk-safe-bg {
+    @apply bg-threat-safe/10 border-threat-safe/20;
+  }
+  .risk-low-bg {
+    @apply bg-threat-low/10 border-threat-low/20;
+  }
+  .risk-medium-bg {
+    @apply bg-threat-medium/10 border-threat-medium/20;
+  }
+  .risk-high-bg {
+    @apply bg-threat-high/10 border-threat-high/20;
+  }
+  .risk-critical-bg {
+    @apply bg-threat-critical/10 border-threat-critical/20;
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-md bg-secondary;
+  }
+  .skeleton::after {
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--secondary-foreground) / 0.05),
+      transparent
+    );
+    animation: shimmer 2s infinite;
+    content: "";
+  }
+}
